@@ -1,0 +1,82 @@
+#include <stdio.h>
+
+void afiseazaMatrice(int n, int M[100][100], const char *nume) {
+    printf("Matricea %s:\n", nume);
+    for (int i=0;i<n;i++) {
+        for (int j=0;j<n;j++) {
+            printf("%d ", M[i][j]);
+        }
+        printf("\n");
+    }
+    printf("\n");
+}
+
+void adunare(int n, int X[100][100], int Y[100][100], int Rez[100][100]) {
+    for (int i=0;i<n;i++) {
+        for (int j=0;j<n;j++) {
+            Rez[i][j]=X[i][j]+Y[i][j];
+        }
+    }
+}
+
+void scadere(int n, int X[100][100], int Y[100][100], int Rez[100][100]) {
+    for (int i=0;i<n;i++) {
+        for (int j=0;j<n;j++) {
+            Rez[i][j]=X[i][j]-Y[i][j];
+        }
+    }
+}
+
+void inmultire(int n, int X[100][100], int Y[100][100], int Rez[100][100]) {
+    for (int i=0;i<n;i++) {
+        for (int j=0;j<n;j++) {
+            Rez[i][j]=0;
+            for (int k=0;k<n;k++) {
+                Rez[i][j] +=X[i][k]*Y[k][j];
+            }
+        }
+    }
+}
+
+void inmultireScalar(int n, int scalar, int X[100][100], int Rez[100][100]) {
+    for (int i=0;i<n;i++) {
+        for (int j=0;j<n;j++) {
+            Rez[i][j]=scalar*X[i][j];
+        }
+    }
+}
+
+int main() {
+    int n;
+    int B[100][100], C[100][100];
+    int BC[100][100];
+    int BplusC[100][100];
+    int doiBplusC[100][100];
+    int A[100][100];
+    printf("Ordinul matricei n: ");
+    scanf("%d", &n);
+
+    printf("\nElementele matricei B (%dx%d):\n", n, n);
+    for (int i=0;i<n;i++) {
+        for (int j=0;j<n;j++) {
+            scanf("%d", &B[i][j]);
+        }
+    }
+
+    printf("\nElementele matricei C (%dx%d):\n", n, n);
+    for (int i=0;i<n;i++) {
+        for (int j=0;j<n;j++) {
+            scanf("%d", &C[i][j]);
+        }
+    }
+
+    inmultire(n,B,C,BC);
+    adunare(n,B,C,BplusC);
+    inmultireScalar(n,2,BplusC,doiBplusC);
+    scadere(n,BC,doiBplusC,A);
+
+    afiseazaMatrice(n,B,"B");
+    afiseazaMatrice(n,C,"C");
+    afiseazaMatrice(n,A,"A = B*C - 2*(B+C)");
+    return 0;
+}
