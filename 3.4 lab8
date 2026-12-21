@@ -1,0 +1,18 @@
+#include <stdio.h>
+void afisare_inversa(int n) {
+    if (n<=0) {
+        return;
+    }
+    char cuvant[100];
+    scanf("%99s", cuvant);
+    afisare_inversa(n - 1);
+    printf("%s\n", cuvant);
+}
+int main() {
+    int n;
+    printf("Introdu numarul de cuvinte (n): ");
+    scanf("%d", &n);
+    printf("Introdu cele %d cuvinte:\n", n);
+    afisare_inversa(n);
+    return 0;
+}
