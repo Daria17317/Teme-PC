@@ -1,0 +1,30 @@
+#include <stdio.h>
+#include <string.h>
+
+void extrage_subsir(const char sursa[], int poz, int nr, char dest[]){
+    int lungime=strlen(sursa);
+    int i=0;
+    if (poz<0||poz>=lungime||nr<=0){
+        dest[0]='\0';
+        return;
+    }
+    while (i<nr && sursa[poz+i]!='\0') {
+        dest[i]=sursa[poz+i];
+        i++;
+    }
+    dest[i]='\0';
+}
+int main() {
+    char sursa[100], sub[100];
+    int poz, nr;
+    printf("Introdu sirul sursa: ");
+    fgets(sursa,sizeof(sursa),stdin);
+    sursa[strcspn(sursa,"\n")]='\0';
+    printf("Introdu pozitia de inceput (de la 0): ");
+    scanf("%d", &poz);
+    printf("Introdu numarul de caractere de extras: ");
+    scanf("%d", &nr);
+    extrage_subsir(sursa, poz, nr, sub);
+    printf("Subsirul extras este: \"%s\"\n", sub);
+    return 0;
+}
