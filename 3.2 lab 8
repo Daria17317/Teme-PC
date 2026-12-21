@@ -1,0 +1,42 @@
+#include <stdio.h>
+double hermite_recursiv(int n, double x) {
+    if (n==0){
+        return 1.0;
+    }
+    if (n==1) {
+        return 2.0 * x;
+    }
+    return 2.0*n*hermite_recursiv(n-1, x)-2.0*(n-1)*hermite_recursiv(n-2,x);
+}
+double hermite_nerecursiv(int n, double x) {
+    if(n==0){
+        return 1.0;
+    }
+    if(n==1){
+        return 2.0*x;
+    }
+    double h_prev2=1.0;   
+    double h_prev1=2.0*x;
+    double h_curent=0.0;
+    for (int i=2;i<=n;i++) {
+        h_curent=2.0*i*h_prev1-2.0*(i-1)*h_prev2;
+        h_prev2=h_prev1;
+        h_prev1=h_curent;
+    }
+    return h_curent;
+}
+int main() {
+    int n;
+    double x;
+    printf("Introdu gradul n (n >= 0): ");
+    scanf("%d", &n);
+    if (n < 0) {
+        printf("Eroare: n trebuie sa fie >= 0.\n");
+        return 1;
+    }
+    printf("Introdu valoarea lui x: ");
+    scanf("%lf", &x);
+    printf("Recursiv:   H_%d(%.2lf) = %.2lf\n", n, x, hermite_recursiv(n, x));
+    printf("Nerecursiv: H_%d(%.2lf) = %.2lf\n", n, x, hermite_nerecursiv(n, x));
+    return 0;
+}
