@@ -1,0 +1,42 @@
+#include <stdio.h>
+struct Data {
+    int zi;
+    int luna;
+    int an;
+};
+int este_bisect(int an){
+    if ((an%4==0 && an%100!=0) || (an%400==0)){
+        return 1;
+    }
+    return 0;
+}
+int main() {
+    struct Data nastere;
+    int an_curent, zi_sapt_curenta;
+    const char *zile_saptamana[]={
+        "luni","marti","miercuri","joi","vineri","sambata","duminica"
+    };
+    printf("Introdu data nasterii (zi luna an): ");
+    scanf("%d %d %d", &nastere.zi, &nastere.luna, &nastere.an);
+    printf("Introdu anul curent (ex: 2026): ");
+    scanf("%d", &an_curent);
+    printf("In ce zi a saptamanii cade aniversarea in %d?\n", an_curent);
+    printf("(0=luni, 1=marti, 2=miercuri, 3=joi, 4=vineri, 5=sambata, 6=duminica): ");
+    scanf("%d", &zi_sapt_curenta);
+    if (nastere.an>an_curent || zi_sapt_curenta<0 || zi_sapt_curenta>6){
+        printf("Date invalide!\n");
+        return 1;
+    }
+    int total_zile = 0;
+    for (int y=nastere.an;y<an_curent;y++){
+        int an_verif=(nastere.luna<=2)?y:(y+1);
+        if (este_bisect(an_verif)){
+            total_zile+=366;
+        } else {
+            total_zile+=365;
+        }
+    }
+    int zi_nastere=(zi_sapt_curenta-(total_zile%7)+7)%7;
+    printf("\nTe-ai nascut intr-o zi de %s.\n", zile_saptamana[zi_nastere]);
+    return 0;
+}
