@@ -1,0 +1,66 @@
+#include <stdio.h>
+#include <string.h>
+struct Data {
+    int zi;
+    int luna;
+    int an;
+};
+struct Student {
+    char nume[50];
+    struct Data nastere;
+    char adresa[100];
+};
+void citeste_studenti(struct Student grupa[], int n) {
+    for (int i=0;i<n;i++){
+        printf("\n--- Studentul %d ---\n", i + 1);
+        printf("Nume complet: ");
+        fgets(grupa[i].nume, sizeof(grupa[i].nume), stdin);
+        grupa[i].nume[strcspn(grupa[i].nume, "\n")]='\0';
+        printf("Data nasterii (zi luna an): ");
+        scanf("%d %d %d", &grupa[i].nastere.zi, &grupa[i].nastere.luna, &grupa[i].nastere.an);
+        getchar(); 
+        printf("Adresa: ");
+        fgets(grupa[i].adresa, sizeof(grupa[i].adresa), stdin);
+        grupa[i].adresa[strcspn(grupa[i].adresa, "\n")] = '\0';
+    }
+}
+void sorteaza_alfabetic(struct Student grupa[], int n) {
+    struct Student aux;
+    for (int i=0;i<n-1;i++) {
+        for (int j=i+1;j<n; j++){
+            if (strcmp(grupa[i].nume, grupa[j].nume)>0){
+                aux=grupa[i];
+                grupa[i]=grupa[j];
+                grupa[j]=aux;
+            }
+        }
+    }
+}
+void afiseaza_studenti(struct Student grupa[], int n) {
+    printf("\n=== Lista studentilor in ordine alfabetica ===\n");
+    for (int i=0;i<n;i++) {
+        printf("%d. %s | Data nasterii: %02d.%02d.%d | Adresa: %s\n",
+               i+1,
+               grupa[i].nume,
+               grupa[i].nastere.zi,
+               grupa[i].nastere.luna,
+               grupa[i].nastere.an,
+               grupa[i].adresa);
+    }
+}
+
+int main() {
+    struct Student grupa[100];
+    int n;
+    printf("Introdu numarul de studenti din grupa: ");
+    scanf("%d", &n);
+    getchar();
+    if (n<=0 || n>100){
+        printf("Numar invalid de studenti (trebuie sa fie intre 1 si 100).\n");
+        return 1;
+    }
+    citeste_studenti(grupa, n);
+    sorteaza_alfabetic(grupa, n);
+    afiseaza_studenti(grupa, n);
+    return 0;
+}
