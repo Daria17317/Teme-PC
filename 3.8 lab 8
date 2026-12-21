@@ -1,0 +1,35 @@
+#include <stdio.h>
+void schimba(int *a, int *b) {
+    int temp=*a;
+    *a=*b;
+    *b=temp;
+}
+void afiseaza(int A[], int n) {
+    for (int i=0;i<n;i++) {
+        printf("%d ", A[i]);
+    }
+    printf("\n");
+}
+void permutari(int A[], int k, int n) {
+    if (k==n - 1){
+        afiseaza(A, n);
+        return;
+    }
+    for (int i=k;i<n;i++) {
+        schimba(&A[k], &A[i]);      
+        permutari(A,k+1,n);   
+        schimba(&A[k], &A[i]);     
+    }
+}
+int main() {
+    int n, A[100];
+    printf("Introdu numarul de elemente (n): ");
+    scanf("%d", &n);
+    printf("Introdu cele %d elemente ale multimii A:\n", n);
+    for (int i=0;i<n;i++) {
+        scanf("%d", &A[i]);
+    }
+    printf("\nPermutarile multimii A sunt:\n");
+    permutari(A, 0, n);
+    return 0;
+}
