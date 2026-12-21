@@ -1,0 +1,27 @@
+#include <stdio.h>
+#include <string.h>
+void sterge_subsir(char s[], int poz, int nr) {
+    int lungime=strlen(s);
+    if (poz<0||poz>=lungime||nr<=0){
+        return;
+    }
+    if(poz+nr>=lungime){
+        s[poz]='\0';
+    } else {
+        strcpy(s+poz,s+poz+nr);
+    }
+}
+int main() {
+    char s[100];
+    int poz,nr;
+    printf("Introdu sirul: ");
+    fgets(s, sizeof(s),stdin);
+    s[strcspn(s,"\n")]='\0';
+    printf("Introdu pozitia de start (de la 0): ");
+    scanf("%d", &poz);
+    printf("Introdu numarul de caractere de sters: ");
+    scanf("%d", &nr);
+    sterge_subsir(s, poz, nr);
+    printf("Sirul dupa stergere: %s\n", s);
+    return 0;
+}
